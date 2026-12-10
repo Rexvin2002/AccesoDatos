@@ -1,0 +1,2 @@
+-Instalación de Angular Material: cd proyecto-angular --> ng add @angular/material
+-Página web con componentes: https://material.angular.dev/components/categories

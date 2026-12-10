@@ -1,0 +1,314 @@
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap");
+
+  :host {
+    --ink: #171a3a;
+    --muted: #545877;
+    --paper: #f6f6fb;
+    --surface: #ffffff;
+    --line: #dfe0ee;
+    --indigo: #3f37c9;
+    --coral: #ff6b57;
+    --font-title: "Sora", system-ui, sans-serif;
+    --font-code: "JetBrains Mono", Consolas, monospace;
+
+    display: block;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 "Source Sans 3", system-ui, sans-serif;
+  }
+
+  /* Barra superior */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand,
+  .toolbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .brand { font: 700 1.05rem var(--font-title); }
+  .brand mat-icon { color: var(--indigo); }
+
+  .toolbar-links a { border-radius: 999px; color: var(--indigo) !important; }
+  .toolbar-links a[mat-flat-button] { background: #ecebfb !important; }
+
+  .container {
+    box-sizing: border-box;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.5rem) 4rem;
+  }
+
+  /* Cabecera: el elemento protagonista */
+  .hero {
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border-radius: 24px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+    margin: 0 0 1rem;
+    font: 700 clamp(2.4rem, 7vw, 4.5rem)/1.05 var(--font-title);
+    letter-spacing: -0.035em;
+  }
+
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin-top: 1.25rem;
+    background: var(--coral);
+  }
+
+  .lead { max-width: 60ch; margin: 0; font-size: 1.15rem; color: #c9cbe6; }
+
+  .actions-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .actions-row a { height: 46px; padding-inline: 1.25rem; border-radius: 10px; }
+  .actions-row a[mat-flat-button] { background: var(--coral) !important; color: var(--ink) !important; }
+  .actions-row a[mat-stroked-button] { border-color: #777ba8 !important; color: #fff !important; }
+
+  /* Secciones */
+  .divider { margin: 3rem 0; border-top-color: var(--line); }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font: 600 clamp(1.4rem, 2.5vw, 1.8rem)/1.25 var(--font-title);
+    letter-spacing: -0.02em;
+  }
+
+  .guide-section > p { max-width: 70ch; margin: 0 0 1.5rem; color: var(--muted); }
+  .examples-section h2 { margin-bottom: 1.5rem; }
+
+  .code-split,
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Tarjetas */
+  mat-card {
+    min-width: 0;
+    padding: 0.5rem;
+    border-radius: 16px !important;
+    border-color: var(--line) !important;
+    background: var(--surface) !important;
+  }
+
+  mat-card-header { margin-bottom: 1rem; }
+  mat-card-title { font-family: var(--font-title); font-size: 1.05rem !important; }
+  mat-card-subtitle { color: var(--muted) !important; }
+  mat-icon[mat-card-avatar] { color: var(--indigo); border-radius: 0; }
+  mat-card-actions { margin-top: auto; gap: 0.5rem; }
+
+  .steps-list { margin: 0 0 1.25rem; padding-left: 1.25rem; color: var(--muted); }
+  .steps-list li + li { margin-top: 0.4rem; }
+  .steps-list li::marker { color: var(--indigo); font-weight: 600; }
+
+  code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: #ecebfb;
+    color: var(--indigo);
+    font: 0.85em var(--font-code);
+  }
+
+  .code-box {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #e6e7f7;
+    font: 0.82rem/1.65 var(--font-code);
+  }
+
+  .full-width { width: 100%; }
+
+  .counter-badge,
+  .live-output {
+    margin: 0.75rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    background: #ecebfb;
+    font-size: 1.05rem;
+  }
+
+  .counter-badge strong {
+    font: 700 1.6rem var(--font-title);
+    font-variant-numeric: tabular-nums;
+    color: var(--indigo);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .toolbar { position: static; }
+    .actions-row a { width: 100%; }
+  }
+</style>
+
+<div class="page">
+  <!-- Barra superior con enlaces a Angular Material -->
+  <mat-toolbar color="primary" class="toolbar">
+    <span class="brand">
+      <mat-icon>widgets</mat-icon>
+      <span>Bienvenido a Angular</span>
+    </span>
+
+    <div class="toolbar-links">
+      <a mat-button [href]="urlAngularMaterial" target="_blank" rel="noopener">
+        <mat-icon>home</mat-icon>
+        Página de Angular Material
+      </a>
+      <a mat-flat-button [href]="urlComponentesMaterial" target="_blank" rel="noopener">
+        <mat-icon>grid_view</mat-icon>
+        Componentes de Angular Material
+      </a>
+    </div>
+  </mat-toolbar>
+
+  <main class="container">
+    <!-- Cabecera de bienvenida + botones principales -->
+    <section class="hero">
+
+      <h1>Bienvenido a Angular</h1>
+      <p class="lead">
+        Aprende cómo integrar componentes de Angular Material importándolos en el archivo
+        <strong>.ts</strong> y usándolos en su plantilla <strong>.html</strong>, con ejemplos listos para probar.
+      </p>
+
+      <div class="actions-row">
+        <a mat-flat-button color="primary" [href]="urlAngularMaterial" target="_blank" rel="noopener">
+          <mat-icon>open_in_new</mat-icon>
+          Ir a la página de Angular Material
+        </a>
+        <a mat-stroked-button color="primary" [href]="urlComponentesMaterial" target="_blank" rel="noopener">
+          <mat-icon>dashboard</mat-icon>
+          Ver catálogo de componentes
+        </a>
+      </div>
+    </section>
+
+    <mat-divider class="divider"></mat-divider>
+
+    <!-- Cómo poner componentes: qué va en .ts y qué va en .html -->
+    <section class="guide-section">
+      <h2>Cómo poner componentes</h2>
+      <p>
+        En un componente <em>standalone</em> de Angular, el archivo <strong>.ts</strong> declara qué módulos y datos
+        están disponibles, y el archivo <strong>.html</strong> renderiza las etiquetas y enlaza eventos.
+      </p>
+
+      <div class="code-split">
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">code</mat-icon>
+            <mat-card-title>Archivo app.ts</mat-card-title>
+            <mat-card-subtitle>Imports de módulos Material, señales y métodos</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <ol class="steps-list">
+              <li>Importa cada <code>Mat...Module</code> desde <code>&#64;angular/material/...</code>.</li>
+              <li>Añádelo dentro del array <code>imports: [...]</code> del decorador <code>&#64;Component</code>.</li>
+              <li>Declara variables, <code>signal()</code> o funciones que usará la vista.</li>
+            </ol>
+            <pre class="code-box">{{ ejemploTs }}</pre>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="accent">html</mat-icon>
+            <mat-card-title>Archivo app.html</mat-card-title>
+            <mat-card-subtitle>Etiquetas &lt;mat-...&gt;, interpolación y eventos</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <ol class="steps-list">
+              <li>Escribe las etiquetas o atributos de Material (por ejemplo, <code>&lt;mat-card&gt;</code> o <code>mat-flat-button</code>).</li>
+              <li>Muestra valores del <code>.ts</code> con doble llave <code>&#123; ... &#125;&#125;</code>.</li>
+              <li>Conecta acciones del usuario con eventos como <code>(click)="..."</code>.</li>
+            </ol>
+            <pre class="code-box">{{ ejemploHtml }}</pre>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+
+    <mat-divider class="divider"></mat-divider>
+
+    <!-- Ejemplos de componentes en funcionamiento -->
+    <section class="examples-section">
+      <h2>Ejemplos de componentes en funcionamiento</h2>
+
+      <div class="examples-grid">
+        <!-- Ejemplo 1: Card + Button + Icon -->
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">smart_button</mat-icon>
+            <mat-card-title>Ejemplo 1: Card, Button e Icon</mat-card-title>
+            <mat-card-subtitle><code>MatCardModule</code> · <code>MatButtonModule</code> · <code>MatIconModule</code></mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Contador interactivo vinculado al estado del componente:</p>
+            <p class="counter-badge">Has pulsado <strong>{{ contador() }}</strong> veces</p>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <button mat-button (click)="resetear()">Reiniciar</button>
+            <button mat-flat-button color="primary" (click)="incrementar()">
+              <mat-icon>add</mat-icon>
+              Sumar uno
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+        <!-- Ejemplo 2: Form Field + Input + Chips -->
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="accent">input</mat-icon>
+            <mat-card-title>Ejemplo 2: Form Field, Input y Chips</mat-card-title>
+            <mat-card-subtitle><code>MatFormFieldModule</code> · <code>MatInputModule</code> · <code>MatChipsModule</code></mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Escribe un texto de prueba</mat-label>
+              <input
+                matInput
+                [ngModel]="textoEjemplo()"
+                (ngModelChange)="textoEjemplo.set($event)"
+                placeholder="Escribe aquí..."
+              />
+              <mat-icon matSuffix>edit</mat-icon>
+            </mat-form-field>
+
+            <p class="live-output">{{ saludo() }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,2 @@
+-Crear proyecto en directorio indicado: cd directorio --> ng new proyecto-angular
+-Ejecutar proyecto: cd proyecto-angular --> ng serve

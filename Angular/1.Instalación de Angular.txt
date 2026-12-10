@@ -1,0 +1,4 @@
+-Instalar Node.js y NPM: winget install -e --id OpenJS.NodeJS.LTS
+-Ver versiones: node -v && npm -v
+-Instalar Angular: npm install -g @angular/cli
+-Ver versión de Angular: ng version
